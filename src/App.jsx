@@ -7,9 +7,9 @@ import Dashboard from "./assets/Components/Dashboard";
 
 function App() {
   return (
-    <div className="mx-auto">
-      <NavBar/>
-      <Dashboard/>
+    <div className="min-h-screen bg-[#f3f4f6]">
+      <NavBar />
+      <Dashboard />
     </div>
   );
 }

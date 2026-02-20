@@ -11,12 +11,10 @@ import {
 
 const Dashboard = () => {
   //Using redux
-
   const [todo, setTodo] = useState("");
   const [editId, setEditID] = useState(null);
   const dispatch = useDispatch();
   const todos = useSelector((state) => state.todo.todos);
-  //  console.log(todos);
 
   const handleAdd = () => {
     if (!todo.trim()) return;
@@ -69,133 +67,82 @@ const Dashboard = () => {
 
   useEffect(() => {
     saveToLS();
-    // console.log("in se effect todsos")
   }, [todos]);
 
-  //Code using useState//
-  // const [todo, setTodo] = useState("");
-  // const [todos, setTodos] = useState(() => {
-  //   const data = localStorage.getItem("todos");
-  //   return data ? JSON.parse(data) : [];
-  // });
-  // const [editId, setEditID] = useState(null);
-
-  //   console.log(todos);
-
-  // const handleAdd = () => {
-  //   if (editId) {
-  //     setTodos((prev) => {
-  //       return prev.map((item) => {
-  //         return item.id === editId ? { ...item, todo: todo } : item;
-  //       });
-  //     });
-
-  //     setEditID(null);
-  //     setTodo("");
-  //   } else {
-  //     setTodos((prev) => {
-  //       const updated = [...prev, { id: uuidv4(), todo, isCompleted: false }];
-  //       //   console.log(updated);
-  //       return updated;
-  //     });
-  //     setTodo("");
-  //   }
-  // };
-
-  // const handleCheckbox = (e) => {
-  //   let id = e.target.name;
-  //   // console.log(id)
-  //   setTodos((prev) => {
-  //     return prev.map((item) => {
-  //       return item.id === id
-  //         ? { ...item, isCompleted: !item.isCompleted }
-  //         : item;
-  //     });
-  //   });
-  //   // console.log(todos);
-  // };
-
-  // const handleEdit = (id) => {
-  //   let editTodo = todos.find((item) => item.id === id);
-  //   setTodo(editTodo.todo);
-  //   setEditID(id);
-  // };
-
-  // const handleDelete = (id) => {
-  //   setTodos((prev) => {
-  //     return prev.filter((item) => item.id !== id);
-  //   });
-  //   setTodo("");
-  // };
-
-  // const saveToLS = () => {
-  //   localStorage.setItem("todos", JSON.stringify(todos));
-  // };
-
-  // useEffect(() => {
-  //   let todoString = JSON.parse(localStorage.getItem("todos"));
-  //   if (todoString) {
-  //     let todos = todoString;
-  //     setTodos(todos);
-  //   }
-  //   console.log("in use effect empty")
-  // }, []);
-
-  // useEffect(() => {
-  //   saveToLS();
-  //   // console.log("in se effect todsos")
-  // }, [todos]);
-
-  //   console.log(todos);
-
   return (
-    <div className="max-w-[1280px] mx-auto bg-[#EDE9FE] mt-[20px] min-h-[80vh] rounded-[15px]">
-      <div className="font-bold text-center pt-[20px] text-[28px]">
+    <div className="max-w-4xl mx-auto bg-[#EDE9FE] mt-5 min-h-[80vh] rounded-2xl shadow-lg p-4 sm:p-6">
+      {/* Heading */}
+      <div className="font-bold text-center pt-2 text-xl sm:text-2xl md:text-3xl">
         VP-Tasks -- Manage your todos at one place
       </div>
-      <div className=" px-[30px] pt-[20px] ">
-        <h1 className="text-[24px] font-bold">Add a Todo</h1>
-        <div className="flex gap-[10px] pt-[15px] justify-between">
+
+      {/* Add Todo Section */}
+      <div className="pt-6">
+        <h1 className="text-lg sm:text-xl md:text-2xl font-bold">Add a Todo</h1>
+
+        <div className="flex flex-col sm:flex-row gap-3 pt-4">
           <input
             type="text"
-            className="rounded-[100px] w-full p-[8px]"
+            className="rounded-full w-full p-2 sm:p-3 outline-none border border-gray-300 focus:border-[#885DF5]"
             onChange={(e) => setTodo(e.target.value)}
             value={todo}
           />
+
           <button
-            className="px-[25px] bg-[#885DF5] rounded-[15px] text-white"
+            className="px-6 py-2 bg-[#885DF5] rounded-xl text-white hover:bg-[#6d46d6] transition w-full sm:w-auto"
             onClick={handleAdd}
           >
             {editId ? "Update" : "Add"}
           </button>
         </div>
       </div>
-      <div className="pt-[20px] px-[30px]">
-        <h1 className="text-[24px] font-bold">Your Todos</h1>
-        {/* {console.log(todos)} */}
+
+      {/* Todo List */}
+      <div className="pt-8">
+        <h1 className="text-lg sm:text-xl md:text-2xl font-bold">Your Todos</h1>
+
+        {todos.length === 0 && (
+          <div className="text-gray-500 pt-4 text-center">
+            No todos available
+          </div>
+        )}
+
         {todos.map((val, index) => {
           return (
-            <div className="flex justify-between pt-[10px]" key={index}>
-              <div className="flex items-center gap-[10px]">
+            <div
+              className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-4 border-b pb-3"
+              key={index}
+            >
+              {/* Left */}
+              <div className="flex items-center gap-3 break-all">
                 <input
                   type="checkbox"
                   onChange={handleCheckbox}
                   checked={val.isCompleted}
                   name={val.id}
+                  className="w-5 h-5 cursor-pointer"
                 />
-                <div className={val.isCompleted ? "line-through" : ""}>
+
+                <div
+                  className={`text-sm sm:text-base ${
+                    val.isCompleted ? "line-through text-gray-400" : ""
+                  }`}
+                >
                   {val.todo}
                 </div>
               </div>
-              <div className="flex gap-[10px]">
+
+              {/* Right buttons */}
+              <div className="flex gap-2">
                 <button
-                  className="px-[20px] py-[8px] bg-[#885DF5] rounded-[15px] text-white"
+                  className="px-4 py-2 bg-[#885DF5] rounded-xl text-white hover:bg-[#6d46d6] transition w-full sm:w-auto"
                   onClick={() => handleEdit(val)}
                 >
                   Edit
                 </button>
+
                 <button
-                  className="px-[20px] py-[8px] bg-[#885DF5] rounded-[15px] text-white"
+                  className="px-4 py-2 bg-red-500 rounded-xl text-white hover:bg-red-600 transition w-full sm:w-auto"
                   onClick={() => handleDelete(val)}
                 >
                   Delete
