@@ -7,7 +7,7 @@ import {
   checkboxTodo,
   deleteTodo,
   editTodo,
-} from "../../redux/todos/todoSlice";
+} from "../redux/todos/todoSlice";
 
 const Dashboard = () => {
   //Using redux

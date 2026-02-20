@@ -2,8 +2,8 @@ import { useState } from "react";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import "./App.css";
-import NavBar from "./assets/Components/NavBar";
-import Dashboard from "./assets/Components/Dashboard";
+import NavBar from "./Components/NavBar";
+import Dashboard from "./Components/Dashboard";
 
 function App() {
   return (
